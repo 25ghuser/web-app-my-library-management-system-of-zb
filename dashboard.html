@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library Management System - Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sidebar.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Mobile Hamburger -->
+  <button class="hamburger" id="hamburger">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <!-- Sidebar include -->
+  <div id="sidebar-container">
+    <div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <i data-lucide="library" width="52" height="52"></i>
+    <h2>My Library Management System</h2>
+  </div>
+
+  <ul class="menu">
+    <li><a href="dashboard.html" style="color: white"><i data-lucide="home" style="color: white"></i> Dashboard</a></li>
+    <li><a href="books.html" ><i data-lucide="book-open" ></i> Books</a></li>
+    <li><a href="members.html" ><i data-lucide="users" ></i> Members</a></li>
+    <li><a href="transactions.html" ><i data-lucide="repeat" ></i> Transactions</a></li>
+    <li><a href="requests.html"><i data-lucide="mail" ></i> Requests</a></li>
+    <li><a href="fines.html" ><i data-lucide="wallet" ></i> Fines</a></li>
+    <li><a href="reports.html" ><i data-lucide="bar-chart" ></i> Reports</a></li>
+    <li><a href="settings.html" ><i data-lucide="settings" ></i> Settings</a></li>
+    <li><a href="help.html" ><i data-lucide="help-circle" ></i> Help</a></li>
+  </ul>
+</div>
+
+
+  </div>
+
+  <main class="content">
+    <header class="top-bar">
+      <h1>Dashboard</h1>
+
+      <div class="top-right">
+  <i data-lucide="bell" class="notification-bell" id="Notifications"></i>
+  <div id="tooltip" style="position:absolute; display:none; padding:5px 10px; background:#333; color:#fff; border-radius:4px; font-size:14px;">
+  Notifications
+</div>
+  
+<div class="top-two-right">
+  <div class="user-box" onclick="toggleDropdown()">
+    <i data-lucide="user" style="height: 20px"></i>
+    <span>Admin</span>
+    <i data-lucide="chevron-down" style="height: 20px"></i>
+    <div class="dropdown-content" id="dropdownMenu">
+    <a href="#">Profile</a>
+    <a href="#">Settings</a>
+    <a href="login.html">Logout</a>
+    </div>
+  </div>
+
+  <button class="add-book-btn" id="addBookBtn">
+    <i data-lucide="plus" style="height: 20px;"></i> Add Book
+  </button>
+  </div>
+</div>
+
+    </header>
+
+    <section class="welcome">
+      <h2>Hello, Admin!</h2>
+      <p>Here's your overview</p>
+    </section>
+
+    <section class="cards-grid">
+      <div class="card">
+        <h3>Total Books</h3>
+        <h1>1,240</h1>
+        <i data-lucide="book" style="color: #295bbb"></i>
+      </div>
+      <div class="card">
+        <h3>Books Issued</h3>
+        <h1>450</h1>
+        <i data-lucide="book-open-check" style="color: #295bbb"></i>
+      </div>
+      <div class="card">
+        <h3>Active Members</h3>
+        <h1>320</h1>
+        <i data-lucide="users" style="color: #295bbb"></i>
+      </div>
+      <div class="card">
+        <h3>Overdue Books</h3>
+        <h1>27</h1>
+        <i data-lucide="alert-circle" style="color: #295bbb"></i>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">Borrowing Trends by Month</div>
+      <div class="chart-card">Book Category Distribution</div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="recent">
+        <h3>Recent Transactions</h3>
+        <table>
+          <tr><th>Transaction ID</th><th>Member</th><th>Book</th><th>Status</th></tr>
+          <tr><td>TXN-LIB-RET-20251119-001</td><td>John Doe</td><td>The Great</td><td>Returned</td></tr>
+          <tr><td>TXN-LIB-OVD-20251119-002</td><td>Jane Smith</td><td>A Brief History</td><td style="color: #c5101e">Overdue</td></tr>
+        </table>
+      </div>
+
+      <div class="notifications">
+        <h3>Notifications</h3>
+        <div class="note">5 books are due in 5 days</div>
+        <div class="note">New request submitted</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  
+  lucide.createIcons();
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.getElementById('hamburger');
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 950) {
+      if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    }
+  });
+  document.getElementById('addBookBtn').addEventListener('click', () => {
+    window.location.href = 'books.html';
+  });
+
+  const bell = document.getElementById('Notifications');
+const tooltip = document.getElementById('tooltip');
+
+bell.addEventListener('mouseenter', (e) => {
+  tooltip.style.display = 'block';
+  tooltip.style.left = e.pageX + 'px'; // horizontal position
+  tooltip.style.top = (e.pageY + 20) + 'px'; // vertical position below cursor
+});
+
+bell.addEventListener('mousemove', (e) => {
+  tooltip.style.left = e.pageX + 'px';
+  tooltip.style.top = (e.pageY + 20) + 'px';
+});
+
+bell.addEventListener('mouseleave', () => {
+  tooltip.style.display = 'none';
+});
+
+
+const dropdown = document.getElementById('dropdownMenu');
+const userBox = document.querySelector('.user-box');
+
+function toggleDropdown(e) {
+  e.stopPropagation(); // prevent the click from reaching window
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+}
+
+// Close dropdown if clicked outside
+window.addEventListener('click', function(e) {
+  if (!userBox.contains(e.target)) {
+    dropdown.style.display = 'none';
+  }
+});
+
+userBox.addEventListener('click', toggleDropdown);
+
+</script>
+
+</body>
+</html> 

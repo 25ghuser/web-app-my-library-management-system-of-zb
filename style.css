@@ -1,0 +1,262 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #fefdfe;
+}
+
+.content {
+  margin-left: 300px;
+  padding: 30px;
+}
+
+@media (max-width: 950px) {
+  .content {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+
+.hamburger {
+  position: fixed;
+  top: 25px;
+  left: 30px;
+  background: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  z-index: 50;
+  display: none;
+}
+
+@media (max-width: 950px) {
+  .hamburger {
+    display: block;
+  }
+
+  .content h1 {
+    margin-left:  60px;
+    margin-top: 0px;
+  }
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #feffff;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+
+.cards-grid {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #feffff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);   /* makes the card grow */
+}
+
+.charts {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-card {
+  background: #feffff;
+  height: 220px;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0px 2px 6px #f0eaf0;
+  transition: transform 0.25s ease;
+}
+
+.chart-card:hover {
+  transform: scale(1.05);   /* makes the card grow */
+  cursor: pointer;
+}
+
+.lower-grid {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.recent, .notifications {
+  background: #feffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 6px #f0eaf0;
+  transition: transform 0.25s ease;
+  cursor: pointer;
+}
+
+.recent:hover, .notifications:hover {
+  transform: scale(1.05);   /* makes the card grow */
+}
+
+.recent table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.recent th, .recent td {
+  text-align: left;
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee; /* optional, for row separation */
+}
+
+.recent th {
+  font-weight: 600;
+}
+
+.note {
+  background: #e5eefb;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.note:hover{
+  background-color: #89adef;
+}
+
+/* Mobile Grid */
+@media (max-width: 950px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Make top-right items stack vertically */
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* spacing between items */
+  flex-direction: row;  /* THIS stacks Admin and Add Book vertically */
+}
+
+.top-two-right {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* spacing between items */
+  flex-direction: column;  /* THIS stacks Admin and Add Book vertically */
+}
+
+.notification-bell {
+  font-size: 24px; /* size of bell */
+  cursor: pointer;
+  margin-bottom: 50px;
+  margin-left: 10px;
+  transition: transform 0.25s ease;
+}
+
+.notification-bell:hover {
+  transform: scale(1.05);   /* makes the card grow */
+}
+
+/* Ensure user-box stays horizontally aligned */
+.user-box {
+display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f4f3f6;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Optional: Align the Add Book button full width under Admin */
+.add-book-btn {
+  background: #254da6;
+  color: white;
+  padding: 8px 22px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.add-book-btn:hover {
+  background: #2852b0;
+  transform: scale(1.05);   /* makes the card grow */
+}
+
+.user-box {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.user-box:hover {
+  background: #e9e8ea;
+  transform: scale(1.05);   /* makes the card grow */
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0; /* aligns under Admin */
+  background: white;
+  min-width: 150px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-content a:hover {
+  background: #f0f0f0;
+}

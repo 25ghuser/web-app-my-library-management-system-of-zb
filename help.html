@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library Management System - Help</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sidebar.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Mobile Hamburger -->
+  <button class="hamburger" id="hamburger">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <!-- Sidebar include -->
+  <div id="sidebar-container">
+    <div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <i data-lucide="library" width="52" height="52"></i>
+    <h2>My Library Management System</h2>
+  </div>
+
+  <ul class="menu">
+    <li><a href="dashboard.html" ><i data-lucide="home"></i> Dashboard</a></li>
+    <li><a href="books.html"><i data-lucide="book-open"></i> Books</a></li>
+    <li><a href="members.html"><i data-lucide="users"></i> Members</a></li>
+    <li><a href="transactions.html"><i data-lucide="repeat"></i> Transactions</a></li>
+    <li><a href="requests.html"><i data-lucide="mail"></i> Requests</a></li>
+    <li><a href="fines.html" ><i data-lucide="wallet"></i> Fines</a></li>
+    <li><a href="reports.html"><i data-lucide="bar-chart"></i> Reports</a></li>
+    <li><a href="settings.html"><i data-lucide="settings"></i> Settings</a></li>
+    <li><a href="help.html" style="color: white"><i data-lucide="help-circle" style="color: white"></i> Help</a></li>
+  </ul>
+</div>
+
+
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.getElementById('hamburger');
+
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (window.innerWidth <= 950) {
+      if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+        sidebar.classList.remove('open');
+      }
+    }
+  });
+
+  alert("This page is not available yet. We're working on it!");
+</script>
+
+</body>
+</html>
